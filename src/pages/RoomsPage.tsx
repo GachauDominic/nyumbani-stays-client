@@ -39,6 +39,7 @@ export function RoomsPage() {
           placeholder="Search by area, room number..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          data-test="rooms-search"
         />
       </div>
 

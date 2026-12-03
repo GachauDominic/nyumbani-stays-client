@@ -5,7 +5,11 @@ import { StatusBadge } from "./StatusBadge";
 
 export function RoomCard({ room }: { room: Room }) {
   return (
-    <Link to={`/rooms/${encodeURIComponent(room.roomNumber)}`} className="room-card">
+    <Link
+      to={`/rooms/${encodeURIComponent(room.roomNumber)}`}
+      className="room-card"
+      data-test={`room-card-${room.roomNumber}`}
+    >
       <div className="room-card-media" aria-hidden="true">
         <span className="room-card-number">{room.roomNumber}</span>
       </div>

@@ -60,7 +60,7 @@ export function BookingPaymentPage() {
 
   if (completedPayment) {
     return (
-      <div className="page auth-page">
+      <div className="page auth-page" data-test="payment-confirmation">
         <div className="auth-card confirmation-card">
           <div className="confirmation-icon">✓</div>
           <h1>Booking confirmed</h1>
@@ -79,7 +79,7 @@ export function BookingPaymentPage() {
               <strong>{formatMoney(booking.totalAmount)}</strong>
             </div>
           </div>
-          <Link to="/my-bookings" className="btn btn-primary">
+          <Link to="/my-bookings" className="btn btn-primary" data-test="payment-view-booking">
             View my booking
           </Link>
         </div>
@@ -125,13 +125,14 @@ export function BookingPaymentPage() {
                   value={m.value}
                   checked={method === m.value}
                   onChange={() => setMethod(m.value)}
+                  data-test={`payment-method-${m.value}`}
                 />
                 {m.label}
               </label>
             ))}
           </fieldset>
           <p className="muted small">This is a simulated payment step - no real charge will be made.</p>
-          <button type="submit" className="btn btn-primary" disabled={paymentAction.pending}>
+          <button type="submit" className="btn btn-primary" disabled={paymentAction.pending} data-test="payment-submit">
             {paymentAction.pending ? "Processing..." : `Pay ${formatMoney(booking.totalAmount)}`}
           </button>
         </form>

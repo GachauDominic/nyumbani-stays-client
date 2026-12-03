@@ -42,7 +42,7 @@ export function MyBookingsPage() {
           }
         />
       ) : (
-        <div className="booking-detail-card">
+        <div className="booking-detail-card" data-test="my-booking-details">
           <div className="booking-detail-header">
             <h2>Room {booking.bookingRoomNumber}</h2>
             <StatusBadge status={booking.bookingStatus} />

@@ -64,6 +64,7 @@ function RoomForm({
           value={form.roomNumber}
           onChange={(e) => setForm({ ...form, roomNumber: e.target.value })}
           placeholder="e.g. 4A"
+          data-test="room-form-number"
         />
       </label>
       <label>
@@ -73,11 +74,17 @@ function RoomForm({
           rows={3}
           value={form.roomDescription}
           onChange={(e) => setForm({ ...form, roomDescription: e.target.value })}
+          data-test="room-form-description"
         />
       </label>
       <label>
         Address
-        <input required value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} />
+        <input
+          required
+          value={form.address}
+          onChange={(e) => setForm({ ...form, address: e.target.value })}
+          data-test="room-form-address"
+        />
       </label>
       <div className="form-row">
         <label>
@@ -88,6 +95,7 @@ function RoomForm({
             min={1}
             value={form.maxGuest}
             onChange={(e) => setForm({ ...form, maxGuest: Number(e.target.value) })}
+            data-test="room-form-max-guests"
           />
         </label>
         <label>
@@ -98,6 +106,7 @@ function RoomForm({
             value={form.pricePerNight}
             onChange={(e) => setForm({ ...form, pricePerNight: e.target.value })}
             placeholder="1500.00"
+            data-test="room-form-price"
           />
         </label>
       </div>
@@ -116,7 +125,7 @@ function RoomForm({
         <button type="button" className="btn btn-ghost" onClick={onCancel}>
           Cancel
         </button>
-        <button type="submit" className="btn btn-primary" disabled={pending}>
+        <button type="submit" className="btn btn-primary" disabled={pending} data-test="room-form-submit">
           {pending ? "Saving..." : isEdit ? "Save changes" : "Create room"}
         </button>
       </div>
@@ -189,7 +198,7 @@ export function HostRoomsPage() {
           <h1>Rooms</h1>
           <p className="page-subtitle">Create and manage the rooms guests can book.</p>
         </div>
-        <button type="button" className="btn btn-primary" onClick={openCreate}>
+        <button type="button" className="btn btn-primary" onClick={openCreate} data-test="host-rooms-add">
           + Add room
         </button>
       </div>

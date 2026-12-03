@@ -20,10 +20,10 @@ export function LandingPage() {
               </Link>
             ) : (
               <>
-                <Link to="/register" className="btn btn-primary btn-lg">
+                <Link to="/register" className="btn btn-primary btn-lg" data-test="landing-register">
                   Get started
                 </Link>
-                <Link to="/login" className="btn btn-ghost btn-lg">
+                <Link to="/login" className="btn btn-ghost btn-lg" data-test="landing-login">
                   I already have an account
                 </Link>
               </>

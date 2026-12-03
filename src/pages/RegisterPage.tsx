@@ -55,6 +55,7 @@ export function RegisterPage() {
           <button
             type="button"
             className={tab === "guest" ? "active" : ""}
+            data-test="register-guest-tab"
             onClick={() => {
               setTab("guest");
               setSuccessMessage(null);
@@ -65,6 +66,7 @@ export function RegisterPage() {
           <button
             type="button"
             className={tab === "host" ? "active" : ""}
+            data-test="register-host-tab"
             onClick={() => {
               setTab("host");
               setSuccessMessage(null);
@@ -77,7 +79,7 @@ export function RegisterPage() {
         {successMessage && <div className="success-banner">{successMessage}</div>}
 
         {tab === "guest" ? (
-          <form onSubmit={handleGuestSubmit} className="form">
+          <form onSubmit={handleGuestSubmit} className="form" data-test="register-guest-form">
             <ErrorBanner message={guestRegisterAction.error} />
             <div className="form-row">
               <label>
@@ -86,6 +88,7 @@ export function RegisterPage() {
                   required
                   value={guestForm.guestFirstName}
                   onChange={(e) => setGuestForm({ ...guestForm, guestFirstName: e.target.value })}
+                  data-test="register-guest-first-name"
                 />
               </label>
               <label>
@@ -94,6 +97,7 @@ export function RegisterPage() {
                   required
                   value={guestForm.guestLastName}
                   onChange={(e) => setGuestForm({ ...guestForm, guestLastName: e.target.value })}
+                  data-test="register-guest-last-name"
                 />
               </label>
             </div>
@@ -104,6 +108,7 @@ export function RegisterPage() {
                 placeholder="07XXXXXXXX"
                 value={guestForm.guestContact}
                 onChange={(e) => setGuestForm({ ...guestForm, guestContact: e.target.value })}
+                data-test="register-guest-contact"
               />
             </label>
             <label>
@@ -113,6 +118,7 @@ export function RegisterPage() {
                 required
                 value={guestForm.guestEmail}
                 onChange={(e) => setGuestForm({ ...guestForm, guestEmail: e.target.value })}
+                data-test="register-guest-email"
               />
             </label>
             <label>
@@ -122,14 +128,15 @@ export function RegisterPage() {
                 required
                 value={guestForm.guestPassword}
                 onChange={(e) => setGuestForm({ ...guestForm, guestPassword: e.target.value })}
+                data-test="register-guest-password"
               />
             </label>
-            <button type="submit" className="btn btn-primary" disabled={guestRegisterAction.pending}>
+            <button type="submit" className="btn btn-primary" disabled={guestRegisterAction.pending} data-test="register-guest-submit">
               {guestRegisterAction.pending ? "Creating account..." : "Create guest account"}
             </button>
           </form>
         ) : (
-          <form onSubmit={handleHostSubmit} className="form">
+          <form onSubmit={handleHostSubmit} className="form" data-test="register-host-form">
             <ErrorBanner message={hostRegisterAction.error} />
             <div className="form-row">
               <label>
@@ -138,6 +145,7 @@ export function RegisterPage() {
                   required
                   value={hostForm.firstName}
                   onChange={(e) => setHostForm({ ...hostForm, firstName: e.target.value })}
+                  data-test="register-host-first-name"
                 />
               </label>
               <label>
@@ -146,6 +154,7 @@ export function RegisterPage() {
                   required
                   value={hostForm.lastName}
                   onChange={(e) => setHostForm({ ...hostForm, lastName: e.target.value })}
+                  data-test="register-host-last-name"
                 />
               </label>
             </div>
@@ -156,6 +165,7 @@ export function RegisterPage() {
                 placeholder="07XXXXXXXX"
                 value={hostForm.hostContact}
                 onChange={(e) => setHostForm({ ...hostForm, hostContact: e.target.value })}
+                data-test="register-host-contact"
               />
             </label>
             <label>
@@ -165,6 +175,7 @@ export function RegisterPage() {
                 required
                 value={hostForm.hostEmail}
                 onChange={(e) => setHostForm({ ...hostForm, hostEmail: e.target.value })}
+                data-test="register-host-email"
               />
             </label>
             <label>
@@ -174,9 +185,10 @@ export function RegisterPage() {
                 required
                 value={hostForm.hostPasswordHash}
                 onChange={(e) => setHostForm({ ...hostForm, hostPasswordHash: e.target.value })}
+                data-test="register-host-password"
               />
             </label>
-            <button type="submit" className="btn btn-primary" disabled={hostRegisterAction.pending}>
+            <button type="submit" className="btn btn-primary" disabled={hostRegisterAction.pending} data-test="register-host-submit">
               {hostRegisterAction.pending ? "Creating account..." : "Create host account"}
             </button>
           </form>

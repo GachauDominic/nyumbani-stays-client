@@ -45,7 +45,7 @@ export function Navbar() {
               <span className="navbar-user">
                 {session.firstName} <small>({role === "hostAdmin" ? "Host" : "Guest"})</small>
               </span>
-              <button type="button" className="btn btn-ghost" onClick={handleLogout}>
+              <button type="button" className="btn btn-ghost" onClick={handleLogout} data-test="nav-logout">
                 Log out
               </button>
 

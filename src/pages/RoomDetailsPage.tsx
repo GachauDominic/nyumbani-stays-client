@@ -136,6 +136,7 @@ export function RoomDetailsPage() {
                   min={todayIso()}
                   value={checkinDate}
                   onChange={(e) => setCheckinDate(e.target.value)}
+                  data-test="booking-checkin"
                 />
               </label>
               <label>
@@ -146,6 +147,7 @@ export function RoomDetailsPage() {
                   min={checkinDate}
                   value={checkoutDate}
                   onChange={(e) => setCheckoutDate(e.target.value)}
+                  data-test="booking-checkout"
                 />
               </label>
               <label>
@@ -157,6 +159,7 @@ export function RoomDetailsPage() {
                   max={room.maxGuest}
                   value={guestCount}
                   onChange={(e) => setGuestCount(Number(e.target.value))}
+                  data-test="booking-guest-count"
                 />
               </label>
 
@@ -173,7 +176,7 @@ export function RoomDetailsPage() {
                 </div>
               )}
 
-              <button type="submit" className="btn btn-primary" disabled={bookingAction.pending || nights <= 0}>
+              <button type="submit" className="btn btn-primary" disabled={bookingAction.pending || nights <= 0} data-test="booking-submit">
                 {bookingAction.pending ? "Booking..." : "Book this room"}
               </button>
             </form>
