@@ -47,7 +47,10 @@ export function LoginPage() {
 
   const handleHostSubmit = async (event: FormEvent) => {
     event.preventDefault();
-    const result = await hostLoginAction.run({ hostEmail, hostPasswordHash: hostPassword });
+    const result = await hostLoginAction.run({
+      hostEmail,
+      hostPasswordHash: hostPassword,
+    });
     if (!result) return;
     const session: AuthSession = {
       token: result.token,
@@ -63,19 +66,33 @@ export function LoginPage() {
 
   return (
     <div className="auth-page">
-      <div className="auth-card">
+      <div className="auth-card" data-test="login-card">
         <h1>Welcome back</h1>
         <div className="tab-switch">
-          <button type="button" className={tab === "guest" ? "active" : ""} onClick={() => setTab("guest")} data-test="login-guest-tab">
+          <button
+            type="button"
+            className={tab === "guest" ? "active" : ""}
+            onClick={() => setTab("guest")}
+            data-test="login-guest-tab"
+          >
             I'm a guest
           </button>
-          <button type="button" className={tab === "host" ? "active" : ""} onClick={() => setTab("host")} data-test="login-host-tab">
+          <button
+            type="button"
+            className={tab === "host" ? "active" : ""}
+            onClick={() => setTab("host")}
+            data-test="login-host-tab"
+          >
             I'm a host
           </button>
         </div>
 
         {tab === "guest" ? (
-          <form onSubmit={handleGuestSubmit} className="form" data-test="login-guest-form">
+          <form
+            onSubmit={handleGuestSubmit}
+            className="form"
+            data-test="login-guest-form"
+          >
             <ErrorBanner message={guestLoginAction.error} />
             <label>
               Contact number
@@ -98,12 +115,21 @@ export function LoginPage() {
                 data-test="login-guest-password"
               />
             </label>
-            <button type="submit" className="btn btn-primary" disabled={guestLoginAction.pending} data-test="login-guest-submit">
+            <button
+              type="submit"
+              className="btn btn-primary"
+              disabled={guestLoginAction.pending}
+              data-test="login-guest-submit"
+            >
               {guestLoginAction.pending ? "Signing in..." : "Sign in as guest"}
             </button>
           </form>
         ) : (
-          <form onSubmit={handleHostSubmit} className="form" data-test="login-host-form">
+          <form
+            onSubmit={handleHostSubmit}
+            className="form"
+            data-test="login-host-form"
+          >
             <ErrorBanner message={hostLoginAction.error} />
             <label>
               Email
@@ -126,7 +152,12 @@ export function LoginPage() {
                 data-test="login-host-password"
               />
             </label>
-            <button type="submit" className="btn btn-primary" disabled={hostLoginAction.pending} data-test="login-host-submit">
+            <button
+              type="submit"
+              className="btn btn-primary"
+              disabled={hostLoginAction.pending}
+              data-test="login-host-submit"
+            >
               {hostLoginAction.pending ? "Signing in..." : "Sign in as host"}
             </button>
           </form>
