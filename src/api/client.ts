@@ -1,5 +1,5 @@
 const API_BASE_URL = (
-  (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "http://localhost:3000"
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? ""
 ).replace(/\/+$/, "");
 
 export class ApiError extends Error {
@@ -35,12 +35,15 @@ function extractMessage(data: unknown, fallback: string): string {
     const record = data as Record<string, unknown>;
     if (typeof record.message === "string") return record.message;
     if (typeof record.error === "string") return record.error;
-    if (typeof record.error === "string") return record.error; 
+    if (typeof record.error === "string") return record.error;
   }
   return fallback;
 }
 
-export async function apiFetch<T>(path: string, options: RequestOptions = {}): Promise<T> {
+export async function apiFetch<T>(
+  path: string,
+  options: RequestOptions = {},
+): Promise<T> {
   const { method = "GET", body, token } = options;
 
   let res: Response;
@@ -65,14 +68,21 @@ export async function apiFetch<T>(path: string, options: RequestOptions = {}): P
   const data = text ? safeJsonParse(text) : null;
 
   if (!res.ok) {
-    throw new ApiError(extractMessage(data, `Request failed with status ${res.status}`), res.status, data);
+    throw new ApiError(
+      extractMessage(data, `Request failed with status ${res.status}`),
+      res.status,
+      data,
+    );
   }
 
   return data as T;
 }
 
 /** Many list endpoints on this backend 404 (with a message) instead of returning `[]` when empty. */
-export async function fetchListOrEmpty<T>(path: string, options: RequestOptions = {}): Promise<T[]> {
+export async function fetchListOrEmpty<T>(
+  path: string,
+  options: RequestOptions = {},
+): Promise<T[]> {
   try {
     const result = await apiFetch<{ data: T[] } | T[]>(path, options);
     const data = Array.isArray(result) ? result : result.data;
@@ -84,7 +94,10 @@ export async function fetchListOrEmpty<T>(path: string, options: RequestOptions 
 }
 
 /** For single-record lookups that also 404 with a message when missing. */
-export async function fetchOneOrNull<T>(path: string, options: RequestOptions = {}): Promise<T | null> {
+export async function fetchOneOrNull<T>(
+  path: string,
+  options: RequestOptions = {},
+): Promise<T | null> {
   try {
     const result = await apiFetch<{ data: T }>(path, options);
     return result.data ?? null;
