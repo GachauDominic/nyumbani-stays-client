@@ -6,8 +6,8 @@ export class ApiError extends Error {
   status: number;
   body: unknown;
 
-  constructor(message: string, status: number, body: unknown) {
-    super(message);
+  constructor(status: number, body: unknown) {
+    super(getSafeErrorMessage(status));
     this.name = "ApiError";
     this.status = status;
     this.body = body;
@@ -30,14 +30,27 @@ function safeJsonParse(text: string): unknown {
   }
 }
 
-function extractMessage(data: unknown, fallback: string): string {
-  if (data && typeof data === "object") {
-    const record = data as Record<string, unknown>;
-    if (typeof record.message === "string") return record.message;
-    if (typeof record.error === "string") return record.error;
-    if (typeof record.error === "string") return record.error;
+function getSafeErrorMessage(status: number): string {
+  if (status === 0) return "Unable to connect. Please check your connection and try again.";
+  if (status === 400 || status === 422) {
+    return "Please check the information you entered and try again.";
   }
-  return fallback;
+
+  switch (status) {
+    case 401:
+      return "Your sign-in details are invalid or your session has expired. Please try again.";
+    case 403:
+      return "You don't have permission to do that.";
+    case 404:
+      return "The requested information could not be found.";
+    case 409:
+      return "This action conflicts with existing information. Please review and try again.";
+    case 429:
+      return "Too many requests. Please wait a moment and try again.";
+    default:
+      if (status >= 500) return "The service is temporarily unavailable. Please try again later.";
+      return "Something went wrong. Please try again.";
+  }
 }
 
 export async function apiFetch<T>(
@@ -57,22 +70,14 @@ export async function apiFetch<T>(
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw new ApiError(
-      `Could not reach the API at ${API_BASE_URL}. Is the backend running?`,
-      0,
-      null,
-    );
+    throw new ApiError(0, null);
   }
 
   const text = await res.text();
   const data = text ? safeJsonParse(text) : null;
 
   if (!res.ok) {
-    throw new ApiError(
-      extractMessage(data, `Request failed with status ${res.status}`),
-      res.status,
-      data,
-    );
+    throw new ApiError(res.status, data);
   }
 
   return data as T;

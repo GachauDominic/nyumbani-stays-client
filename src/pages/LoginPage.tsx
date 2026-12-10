@@ -33,12 +33,23 @@ export function LoginPage() {
     event.preventDefault();
     const result = await guestLoginAction.run({ guestContact, guestPassword });
     if (!result) return;
+    const guest = result.guest;
+    if (
+      !result.token ||
+      !guest?.guestId ||
+      !guest.guestFirstName ||
+      !guest.guestLastName
+    ) {
+      guestLoginAction.setError("Sign-in could not be completed. Please try again.");
+      return;
+    }
+
     const session: AuthSession = {
       token: result.token,
       role: "guest",
-      id: result.host.guestId,
-      firstName: result.host.guestFirstName,
-      lastName: result.host.guestLastName,
+      id: guest.guestId,
+      firstName: guest.guestFirstName,
+      lastName: guest.guestLastName,
       contact: guestContact,
     };
     login(session);

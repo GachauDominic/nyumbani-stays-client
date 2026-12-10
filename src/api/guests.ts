@@ -16,7 +16,7 @@ export interface LoginGuestPayload {
 export interface LoginGuestResponse {
   message: string;
   token: string;
-  host: {
+  guest: {
     guestId: string;
     guestFirstName: string;
     guestLastName: string;

@@ -13,9 +13,18 @@ export function Navbar() {
   return (
     <header className="navbar">
       <div className="navbar-inner flex ">
-        <NavLink to="/" className="brand flex flex-row justify-center items-center gap-2">
-          <img src="../../public/NyumbaniStays_1.jpg" alt="logo" className="hidden md:block max-w-50"/>
-           <span className="md:hidden">Nyumbani<span>Stays</span></span>
+        <NavLink
+          to="/"
+          className="brand flex flex-row justify-center items-center gap-2"
+        >
+          <img
+            src="/NyumbaniStays_1.jpg"
+            alt="logo"
+            className="hidden md:block max-w-50"
+          />
+          <span className="md:hidden">
+            Nyumbani<span>Stays</span>
+          </span>
         </NavLink>
 
         <nav className="nav-links">
@@ -43,14 +52,17 @@ export function Navbar() {
           {isAuthenticated && session ? (
             <>
               <span className="navbar-user">
-                {session.firstName} <small>({role === "hostAdmin" ? "Host" : "Guest"})</small>
+                {session.firstName}{" "}
+                <small>({role === "hostAdmin" ? "Host" : "Guest"})</small>
               </span>
-              <button type="button" className="btn btn-ghost" onClick={handleLogout} data-test="nav-logout">
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={handleLogout}
+                data-test="nav-logout"
+              >
                 Log out
               </button>
-
-             
-              
             </>
           ) : (
             <>
